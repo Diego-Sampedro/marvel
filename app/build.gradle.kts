@@ -40,6 +40,15 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.kotlin.serialization.json)
 
+    //Coil load image library
+    implementation(libs.coil)
+
+    // Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
+    implementation(libs.logging.interceptor)
+
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

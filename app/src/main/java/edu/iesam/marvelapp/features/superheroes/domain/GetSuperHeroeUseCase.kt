@@ -2,7 +2,7 @@ package edu.iesam.marvelapp.features.superheroes.domain
 
 class GetSuperHeroeUseCase (private val superHeroRepository: SuperHeroRepository) {
 
-    operator fun invoke() : List<SuperHero>{
+    suspend operator fun invoke() : Result<List<SuperHero>>{
         return superHeroRepository.getAll()
     }
 

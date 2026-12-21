@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:layout_margin="@dimen/spacing_vertical">
 
     <ImageView
@@ -22,7 +22,7 @@
         android:layout_marginHorizontal="@dimen/spacing_horizontal"
         app:layout_constraintStart_toEndOf="@id/superheroe_image"
         app:layout_constraintTop_toTopOf="@id/superheroe_image"
-        tools:text="SuperWoman" />
+        tools:text="superheroe_name" />
 
     <TextView
         android:id="@+id/superheroe_slug"
@@ -30,6 +30,17 @@
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="@id/superheroe_name"
         app:layout_constraintTop_toBottomOf="@id/superheroe_name"
-        tools:text="super-woman" />
+        tools:text="superheroe_slug" />
+
+    <TextView
+        android:id="@+id/superheroe_occupation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:lines="3"
+        android:ellipsize="end"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/superheroe_slug"
+        app:layout_constraintTop_toBottomOf="@id/superheroe_slug"
+        tools:text="superheroe_occupation" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

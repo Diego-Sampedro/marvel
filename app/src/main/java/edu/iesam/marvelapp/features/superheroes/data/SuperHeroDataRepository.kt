@@ -1,6 +1,8 @@
 package edu.iesam.marvelapp.features.superheroes.data
 
+import edu.iesam.marvelapp.core.domain.ErrorApp
 import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
+import edu.iesam.marvelapp.features.superheroes.data.remote.SuperHeroApiRemoteDataSource
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHeroRepository
 
@@ -8,9 +10,22 @@ import edu.iesam.marvelapp.features.superheroes.domain.SuperHeroRepository
  * Clase encargada de gestionar la fuente de datos: xml, base de datos, API, etc
  */
 
-class SuperHeroDataRepository(private val xmlLocalDataSource: SuperHeroXmlLocalDataSource): SuperHeroRepository {
+class SuperHeroDataRepository(
+    private val xmlLocalDataSource: SuperHeroXmlLocalDataSource,
+    val apiRemoteDataSource: SuperHeroApiRemoteDataSource
+): SuperHeroRepository {
 
-    override fun getAll(): List<SuperHero> {
-        return  xmlLocalDataSource.findAll()
+    override suspend fun getAll(): Result<List<SuperHero>> {
+
+        return apiRemoteDataSource.getSuperHeroes()
+
+        /*
+        val resultSuperHero = apiRemoteDataSource.getSuperHeroes()
+
+        return apiRemoteDataSource.getSuperHeroes().fold(
+            onSuccess = { Result.success(it) },
+            onFailure = { Result.failure(ErrorApp.RemoteData) }
+        )
+        */
     }
 }
